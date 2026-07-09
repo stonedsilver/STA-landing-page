@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn Stock Market, Forex, and Cryptocurrency in our free financial markets webinar. Designed for Indian beginners, students, and professionals.">
+    <meta name="theme-color" content="#ffffff">
+    
+    <meta property="og:title" content="Star Trader Academy | Free Financial Markets Webinar">
+    <meta property="og:description" content="Learn Financial Markets Before You Risk Your Money. Free live webinar for beginners.">
+    <meta property="og:type" content="website">
+    
+    <title>Star Trader Academy | Free Financial Markets Webinar</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        finblue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                            950: '#0f172a', // Deep Slate Blue
+                        },
+                        fingreen: '#10b981',
+                        finred: '#ef4444',
+                        brand: {
+                            900: '#0f172a',
+                            primary: '#3b82f6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-pattern': "url('data:image/svg+xml,%3Csvg width=\\'60\\' height=\\'60\\' viewBox=\\'0 0 60 60\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\'none\\' fill-rule=\\'evenodd\\'%3E%3Cg fill=\\'%23ffffff\\' fill-opacity=\\'0.05\\'%3E%3Cpath d=\\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { background-color: #f8fafc; }
+        
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Subtle float animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-delayed { animation: float 6s ease-in-out 3s infinite; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-finblue-500 selection:text-white">
+
+    <div class="w-full bg-white border-b border-gray-200 py-2.5 z-50 sticky top-0 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-center gap-2 text-center">
+            <span>🔥</span>
+            <p class="text-xs md:text-sm font-semibold text-slate-800 tracking-wide">
+                <span class="text-finred">Limited Seats Available</span> 
+                <span class="hidden sm:inline text-finblue-600"> • Free Live Webinar Session • </span> 
+                <button onclick="openModal()" class="text-finblue-600 hover:text-finblue-700 underline ml-1 font-bold">Reserve Your Spot Today</button>
+            </p>
+        </div>
+    </div>
+
+    <header class="relative pt-16 pb-20 lg:pt-24 lg:pb-24 overflow-hidden bg-finblue-950 text-white">
+        <div class="absolute inset-0 bg-hero-pattern opacity-20"></div>
+        <div class="absolute top-0 right-0 -mr-40 -mt-40 w-96 h-96 rounded-full bg-finblue-600 opacity-20 blur-[100px]"></div>
+        <div class="absolute bottom-0 left-0 -ml-40 -mb-40 w-96 h-96 rounded-full bg-fingreen opacity-20 blur-[100px]"></div>
+
+        <div class="absolute inset-0 opacity-10 pointer-events-none select-none mix-blend-screen overflow-hidden">
+            <svg class="w-full h-full min-w-[1000px]" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 100H1440M0 250H1440M0 400H1440M0 550H1440" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <path d="M200 0V600M500 0V600M800 0V600M1100 0V600" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                
+                <path d="M 0 450 Q 200 380 400 410 T 800 220 T 1200 180 T 1500 120" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="4 4"/>
+                <path d="M 0 400 Q 200 340 400 380 T 800 190 T 1200 140 T 1500 90" fill="none" stroke="#10b981" stroke-width="3"/>
+                
+                <path d="M245 350V430M250 365H240V415H250V365Z" fill="#10b981" stroke="#10b981" stroke-width="1.5"/>
+                <path d="M315 320V390M320 335H310V375H320V335Z" fill="#10b981" stroke="#10b981" stroke-width="1.5"/>
+                <path d="M385 360V440M390 380H380V425H390V380Z" fill="#ef4444" stroke="#ef4444" stroke-width="1.5"/>
+                <path d="M595 240V310M600 250H590V295H600V250Z" fill="#10b981" stroke="#10b981" stroke-width="1.5"/>
+                <path d="M665 190V270M670 205H660V255H670V205Z" fill="#10b981" stroke="#10b981" stroke-width="1.5"/>
+                <path d="M735 210V300M740 225H730V275H740V225Z" fill="#ef4444" stroke="#ef4444" stroke-width="1.5"/>
+                <path d="M1045 130V210M1050 145H1040V195H1050V145Z" fill="#10b981" stroke="#10b981" stroke-width="1.5"/>
+                <path d="M1115 90V160M1120 105H1110V145H1120V105Z" fill="#10b981" stroke="#10b981" stroke-width="1.5"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <div class="space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-finblue-900/50 border border-finblue-500/30 backdrop-blur-md">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-finblue-500 text-white uppercase tracking-wider">LIVE</span>
+                        <span class="text-xs text-blue-200 font-medium tracking-wide">with Star Trader Academy</span>
+                    </div>
+
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-[1.15]">
+                        Most Beginners Lose Because <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-300">Nobody Teaches Them This.</span>
+                    </h1>
+
+                    <p class="text-lg md:text-xl text-slate-300 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Don't trade blindly. Learn how the Stock Market, Forex, and Crypto actually work before you risk your hard-earned money. 
+                    </p>
+
+                    <div class="pt-6 border-t border-white/10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-slate-400 text-sm font-medium">
+                        <div class="flex items-center gap-2">
+                            <svg data-lucide="bar-chart-2" class="w-5 h-5 text-blue-400"></svg> Stocks
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg data-lucide="globe" class="w-5 h-5 text-indigo-400"></svg> Forex
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg data-lucide="bitcoin" class="w-5 h-5 text-orange-400"></svg> Crypto
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative w-full max-w-md mx-auto lg:mx-0 lg:ml-auto z-20">
+                    <div id="inline-form-container" class="glass-dark rounded-3xl p-8 shadow-2xl border border-white/10">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-display font-bold text-white mb-2">Join the Free Webinar</h3>
+                            <p class="text-slate-400 text-sm">Enter your details below to save your seat instantly.</p>
+                        </div>
+
+                        <form id="inline-form" action="https://formsubmit.co/johndoe@gmail.com" method="POST" class="space-y-4" onsubmit="handleFormSubmit(event, 'inline')">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_subject" value="New Webinar Registration (Inline)">
+                            
+                            <div>
+                                <label for="inlineFullName" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Your Full Name *</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <svg data-lucide="user" class="w-5 h-5 text-slate-400"></svg>
+                                    </div>
+                                    <input type="text" id="inlineFullName" name="name" required placeholder="E.g. Rahul Sharma" 
+                                        class="w-full pl-10 pr-3 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm placeholder-slate-500 focus:outline-none focus:border-finblue-500 focus:ring-1 focus:ring-finblue-500 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="inlineEmail" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Email Address *</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <svg data-lucide="mail" class="w-5 h-5 text-slate-400"></svg>
+                                    </div>
+                                    <input type="email" id="inlineEmail" name="email" required placeholder="name@example.com" 
+                                        class="w-full pl-10 pr-3 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm placeholder-slate-500 focus:outline-none focus:border-finblue-500 focus:ring-1 focus:ring-finblue-500 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="inlinePhone" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">WhatsApp Number</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <svg data-lucide="phone" class="w-5 h-5 text-slate-400"></svg>
+                                    </div>
+                                    <input type="tel" id="inlinePhone" name="phone" placeholder="10-digit number" 
+                                        class="w-full pl-10 pr-3 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm placeholder-slate-500 focus:outline-none focus:border-finblue-500 focus:ring-1 focus:ring-finblue-500 transition-all">
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <button type="submit" id="inline-submit-btn" class="w-full flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-finblue-600 to-indigo-600 hover:from-finblue-500 hover:to-indigo-500 text-white font-bold rounded-xl transition-all shadow-md">
+                                    <span>Get Free Access</span>
+                                </button>
+                                <p class="text-center text-xs text-slate-400 mt-4 flex items-center justify-center gap-1.5">
+                                    <svg data-lucide="lock" class="w-3 h-3 text-slate-500"></svg> 100% Free • Secure Connection
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="inline-success-message" class="hidden flex-col items-center justify-center text-center py-12 glass-dark rounded-3xl p-8 border border-white/10 min-h-[380px]">
+                        <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mb-4">
+                            <svg data-lucide="check" class="w-8 h-8 text-fingreen"></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Thanks, we'll be in touch soon</h3>
+                        <p class="text-sm text-slate-300">We have saved your seat. Check your email for details.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-[50px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.93,197.36,108.68Z" fill="#f8fafc"></path>
+            </svg>
+        </div>
+    </header>
+
+    <main>
+        <section class="py-20 px-4 bg-slate-50 relative">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-4">Market Myth vs. Fact</h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto text-lg">Don't let false information keep you from building wealth. Here is the reality of the financial markets.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 relative group hover:shadow-md transition-shadow">
+                        <div class="absolute -top-4 left-8 bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide border border-red-200">Myth</div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-2 mb-4">"You need massive capital to start trading."</h3>
+                        <div class="h-px w-full bg-slate-100 mb-4"></div>
+                        <div class="flex items-start gap-3">
+                            <svg data-lucide="check-circle-2" class="w-6 h-6 text-fingreen shrink-0 mt-0.5"></svg>
+                            <div>
+                                <span class="block text-xs font-bold text-fingreen uppercase tracking-wide mb-1">Fact</span>
+                                <p class="text-sm text-slate-600 leading-relaxed">You can begin learning and practicing with very small capital (or paper trading) while you master the strategies.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 relative group hover:shadow-md transition-shadow">
+                        <div class="absolute -top-4 left-8 bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide border border-red-200">Myth</div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-2 mb-4">"Trading is basically just gambling."</h3>
+                        <div class="h-px w-full bg-slate-100 mb-4"></div>
+                        <div class="flex items-start gap-3">
+                            <svg data-lucide="check-circle-2" class="w-6 h-6 text-fingreen shrink-0 mt-0.5"></svg>
+                            <div>
+                                <span class="block text-xs font-bold text-fingreen uppercase tracking-wide mb-1">Fact</span>
+                                <p class="text-sm text-slate-600 leading-relaxed">Gambling is based on luck. Professional trading is based on data, chart analysis, probabilities, and strict risk management.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 relative group hover:shadow-md transition-shadow">
+                        <div class="absolute -top-4 left-8 bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide border border-red-200">Myth</div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-2 mb-4">"You must stare at screens all day long."</h3>
+                        <div class="h-px w-full bg-slate-100 mb-4"></div>
+                        <div class="flex items-start gap-3">
+                            <svg data-lucide="check-circle-2" class="w-6 h-6 text-fingreen shrink-0 mt-0.5"></svg>
+                            <div>
+                                <span class="block text-xs font-bold text-fingreen uppercase tracking-wide mb-1">Fact</span>
+                                <p class="text-sm text-slate-600 leading-relaxed">Swing trading and investing require just 30-60 minutes of analysis a day. You can easily manage it alongside a full-time job.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-finblue-950 border-y border-white/5 relative overflow-hidden">
+            <div class="absolute inset-y-0 right-0 w-1/3 opacity-5 hidden lg:flex flex-col justify-between py-6 pr-6 pointer-events-none select-none font-mono text-[10px] text-white">
+                <div class="space-y-1">
+                    <div class="flex justify-between"><span class="text-finred">154.20</span><span>8,400</span></div>
+                    <div class="flex justify-between"><span class="text-finred">154.15</span><span>12,150</span></div>
+                    <div class="flex justify-between"><span class="text-finred">154.00</span><span>31,900</span></div>
+                    <div class="flex justify-between"><span class="text-finred">153.85</span><span>4,250</span></div>
+                </div>
+                <div class="h-px bg-white/20 my-2"></div>
+                <div class="space-y-1">
+                    <div class="flex justify-between"><span class="text-fingreen">153.70</span><span>19,450</span></div>
+                    <div class="flex justify-between"><span class="text-fingreen">153.65</span><span>7,100</span></div>
+                    <div class="flex justify-between"><span class="text-fingreen">153.50</span><span>44,000</span></div>
+                    <div class="flex justify-between"><span class="text-fingreen">153.45</span><span>11,800</span></div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-heading font-bold text-white mb-4">Are You Ready to Trade?</h2>
+                    <p class="text-slate-400">Test your mindset before you enter the live markets.</p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 md:p-10 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-brand-primary/10 rounded-full blur-3xl"></div>
+                    
+                    <div id="quiz-question-container" class="relative z-10 transition-all duration-300">
+                        <span class="text-brand-primary text-sm font-bold tracking-widest uppercase mb-4 block">Question 1/1</span>
+                        <h3 class="text-2xl font-semibold text-white mb-8">What is the most important objective when you place a trade?</h3>
+                        
+                        <div class="space-y-4">
+                            <button onclick="handleQuiz(false)" class="w-full text-left p-5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-brand-primary/50 transition-all group flex items-center justify-between">
+                                <span class="text-slate-200 group-hover:text-white font-medium">A. Making maximum profit as quickly as possible.</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-5 h-5 text-slate-500 group-hover:text-brand-primary"><path d="m9 18 6-6-6-6"></path></svg>
+                            </button>
+                            <button onclick="handleQuiz(true)" class="w-full text-left p-5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-brand-primary/50 transition-all group flex items-center justify-between">
+                                <span class="text-slate-200 group-hover:text-white font-medium">B. Protecting your capital and managing downside risk.</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-5 h-5 text-slate-500 group-hover:text-brand-primary"><path d="m9 18 6-6-6-6"></path></svg>
+                            </button>
+                            <button onclick="handleQuiz(false)" class="w-full text-left p-5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-brand-primary/50 transition-all group flex items-center justify-between">
+                                <span class="text-slate-200 group-hover:text-white font-medium">C. Following stock tips given by news channels.</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-5 h-5 text-slate-500 group-hover:text-brand-primary"><path d="m9 18 6-6-6-6"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-result-container" class="hidden relative z-10 text-center py-8">
+                        <div id="quiz-icon-container" class="w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-6"></div>
+                        <h3 id="quiz-result-title" class="text-2xl font-bold text-white mb-4"></h3>
+                        <p id="quiz-result-text" class="text-slate-300 mb-8 max-w-lg mx-auto leading-relaxed"></p>
+                        <button onclick="openModal()" class="inline-flex items-center justify-center gap-2 px-8 py-3 bg-white text-brand-900 hover:bg-slate-200 font-bold rounded-lg transition-all">
+                            Learn Real Risk Management
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lock" aria-hidden="true" class="lucide lucide-lock w-4 h-4"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 bg-white border-t border-slate-200">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
+                    
+                    <div>
+                        <h2 class="text-2xl font-display font-bold text-slate-900 mb-6 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+                                <svg data-lucide="user-check" class="w-5 h-5 text-fingreen"></svg>
+                            </div>
+                            Who This Webinar Is For
+                        </h2>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 border border-slate-200 rounded-xl bg-slate-50 flex items-start gap-3">
+                                <svg data-lucide="graduation-cap" class="w-5 h-5 text-finblue-600 shrink-0"></svg>
+                                <span class="font-medium text-sm text-slate-800">Students seeking financial literacy</span>
+                            </div>
+                            <div class="p-4 border border-slate-200 rounded-xl bg-slate-50 flex items-start gap-3">
+                                <svg data-lucide="briefcase" class="w-5 h-5 text-finblue-600 shrink-0"></svg>
+                                <span class="font-medium text-sm text-slate-800">Working Professionals</span>
+                            </div>
+                            <div class="p-4 border border-slate-200 rounded-xl bg-slate-50 flex items-start gap-3">
+                                <svg data-lucide="sprout" class="w-5 h-5 text-finblue-600 shrink-0"></svg>
+                                <span class="font-medium text-sm text-slate-800">Beginner Investors</span>
+                            </div>
+                            <div class="p-4 border border-slate-200 rounded-xl bg-slate-50 flex items-start gap-3">
+                                <svg data-lucide="line-chart" class="w-5 h-5 text-finblue-600 shrink-0"></svg>
+                                <span class="font-medium text-sm text-slate-800">Aspiring Retail Traders</span>
+                            </div>
+                            <div class="p-4 border border-slate-200 rounded-xl bg-slate-50 flex items-start gap-3">
+                                <svg data-lucide="bitcoin" class="w-5 h-5 text-finblue-600 shrink-0"></svg>
+                                <span class="font-medium text-sm text-slate-800">Crypto & Forex Curious</span>
+                            </div>
+                            <div class="p-4 border border-slate-200 rounded-xl bg-slate-50 flex items-start gap-3">
+                                <svg data-lucide="book-open" class="w-5 h-5 text-finblue-600 shrink-0"></svg>
+                                <span class="font-medium text-sm text-slate-800">Anyone willing to learn</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-2xl font-display font-bold text-slate-900 mb-6 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
+                                <svg data-lucide="user-x" class="w-5 h-5 text-finred"></svg>
+                            </div>
+                            Who This Is NOT For
+                        </h2>
+                        
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-4 p-4 rounded-xl bg-white border border-red-100 text-slate-700">
+                                <div class="w-6 h-6 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+                                    <svg data-lucide="x" class="w-4 h-4 text-finred"></svg>
+                                </div>
+                                <span class="font-medium text-sm">People looking for "overnight rich" schemes.</span>
+                            </li>
+                            <li class="flex items-center gap-4 p-4 rounded-xl bg-white border border-red-100 text-slate-700">
+                                <div class="w-6 h-6 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+                                    <svg data-lucide="x" class="w-4 h-4 text-finred"></svg>
+                                </div>
+                                <span class="font-medium text-sm">Gamblers expecting guaranteed profits.</span>
+                            </li>
+                            <li class="flex items-center gap-4 p-4 rounded-xl bg-white border border-red-100 text-slate-700">
+                                <div class="w-6 h-6 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+                                    <svg data-lucide="x" class="w-4 h-4 text-finred"></svg>
+                                </div>
+                                <span class="font-medium text-sm">Hunters looking for "secret tips" instead of learning.</span>
+                            </li>
+                            <li class="flex items-center gap-4 p-4 rounded-xl bg-white border border-red-100 text-slate-700">
+                                <div class="w-6 h-6 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+                                    <svg data-lucide="x" class="w-4 h-4 text-finred"></svg>
+                                </div>
+                                <span class="font-medium text-sm">Individuals unwilling to put in the effort to study.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 bg-finblue-950 text-white relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-finblue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+            <div class="absolute inset-0 opacity-5 pointer-events-none select-none">
+                <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="5%" y1="90%" x2="95%" y2="90%" stroke="white" stroke-width="1"/>
+                    <line x1="5%" y1="10%" x2="5%" y2="90%" stroke="white" stroke-width="1"/>
+                    <text x="2%" y="15%" fill="white" font-family="monospace" font-size="10">$240.0</text>
+                    <text x="2%" y="50%" fill="white" font-family="monospace" font-size="10">$180.0</text>
+                    <text x="2%" y="85%" fill="white" font-family="monospace" font-size="10">$120.0</text>
+                </svg>
+            </div>
+
+            <div class="max-w-6xl mx-auto relative z-10">
+                <div class="text-center mb-16">
+                    <span class="text-finblue-400 font-bold tracking-wider text-sm uppercase mb-2 block">Webinar Curriculum</span>
+                    <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-4">What You Will Learn</h2>
+                    <p class="text-slate-400 max-w-2xl mx-auto text-lg">A comprehensive breakdown of everything covered in our 90-minute live masterclass.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors relative group overflow-hidden">
+                        <div class="absolute -left-6 -top-6 w-20 h-20 bg-finblue-500/10 rounded-full blur-xl group-hover:bg-finblue-500/20 transition-all"></div>
+                        <svg data-lucide="layout-grid" class="w-8 h-8 text-finblue-400 mb-4 relative z-10"></svg>
+                        <h3 class="font-bold text-lg mb-2 relative z-10">Market Basics</h3>
+                        <p class="text-sm text-slate-400 relative z-10">How financial markets function and the core differences between Stocks, Forex & Crypto.</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors relative group overflow-hidden">
+                        <div class="absolute -left-6 -top-6 w-20 h-20 bg-indigo-500/10 rounded-full blur-xl group-hover:bg-indigo-500/20 transition-all"></div>
+                        <svg data-lucide="candlestick-chart" class="w-8 h-8 text-indigo-400 mb-4 relative z-10"></svg>
+                        <h3 class="font-bold text-lg mb-2 relative z-10">Technical Analysis</h3>
+                        <p class="text-sm text-slate-400 relative z-10">Reading charts, identifying trends, and understanding basic candlestick patterns.</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors lg:col-span-2 relative overflow-hidden group">
+                        <div class="absolute -left-6 -top-6 w-24 h-24 bg-orange-500/10 rounded-full blur-xl group-hover:bg-orange-500/20 transition-all"></div>
+                        <div class="absolute right-0 bottom-0 opacity-10 transform translate-x-4 translate-y-4">
+                            <svg data-lucide="shield-alert" class="w-32 h-32"></svg>
+                        </div>
+                        <svg data-lucide="alert-triangle" class="w-8 h-8 text-orange-400 mb-4 relative z-10"></svg>
+                        <h3 class="font-bold text-lg mb-2 relative z-10">Avoiding Common Mistakes</h3>
+                        <p class="text-sm text-slate-400 max-w-md relative z-10">Learn the exact reasons why 90% of beginners lose money, and how you can position yourself in the top 10% from day one.</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors lg:col-span-2 relative overflow-hidden group">
+                        <div class="absolute -left-6 -top-6 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl group-hover:bg-emerald-500/20 transition-all"></div>
+                        <svg data-lucide="crosshair" class="w-8 h-8 text-fingreen mb-4 relative z-10"></svg>
+                        <h3 class="font-bold text-lg mb-2 relative z-10">Price Action & Risk Management</h3>
+                        <p class="text-sm text-slate-400 max-w-md relative z-10">Discover how to enter and exit trades logically, calculate position sizing, and strictly protect your capital using stop-losses.</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors relative group overflow-hidden">
+                        <div class="absolute -left-6 -top-6 w-20 h-20 bg-purple-500/10 rounded-full blur-xl group-hover:bg-purple-500/20 transition-all"></div>
+                        <svg data-lucide="brain" class="w-8 h-8 text-purple-400 mb-4 relative z-10"></svg>
+                        <h3 class="font-bold text-lg mb-2 relative z-10">Trading Psychology</h3>
+                        <p class="text-sm text-slate-400 relative z-10">Mastering emotions like FOMO and greed to maintain discipline.</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors relative group overflow-hidden">
+                        <div class="absolute -left-6 -top-6 w-20 h-20 bg-rose-500/10 rounded-full blur-xl group-hover:bg-rose-500/20 transition-all"></div>
+                        <svg data-lucide="monitor-play" class="w-8 h-8 text-finred mb-4 relative z-10"></svg>
+                        <h3 class="font-bold text-lg mb-2 relative z-10">Live Examples & Q&A</h3>
+                        <p class="text-sm text-slate-400 relative z-10">Real-time chart analysis and a live Q&A session to clear your doubts.</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center">
+                    <button onclick="openModal()" class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-finblue-600 hover:bg-finblue-50 text-white font-bold rounded-xl shadow-lg transition-transform hover:scale-105">
+                        Start Learning For Free
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 bg-slate-50 border-b border-slate-200">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="w-full md:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-6">Build Confidence Before You Invest.</h2>
+                        <p class="text-slate-600 mb-8 text-lg leading-relaxed">
+                            Our goal is not to promise you millions. Our goal is to equip you with the right knowledge so you can navigate the financial markets safely and independently.
+                        </p>
+                        <ul class="space-y-5">
+                            <li class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 shadow-sm">
+                                    <svg data-lucide="shield" class="w-5 h-5 text-finblue-600"></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">Avoid Costly Mistakes</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Stop relying on random tips. Learn to protect your capital first.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 shadow-sm">
+                                    <svg data-lucide="compass" class="w-5 h-5 text-finblue-600"></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">Improve Decision Making</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Read market trends and make logical, data-backed choices.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 shadow-sm">
+                                    <svg data-lucide="activity" class="w-5 h-5 text-finblue-600"></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">Understand Multiple Markets</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Find out which market (Stocks, Forex, or Crypto) suits your lifestyle.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="w-full md:w-1/2 relative">
+                        <div class="bg-slate-900 p-8 rounded-3xl shadow-2xl border border-white/10 relative z-10 text-white overflow-hidden group">
+                            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-finblue-500/20 rounded-full blur-2xl"></div>
+                            
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="space-y-1">
+                                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Risk Management Dashboard</p>
+                                    <p class="text-xl font-display font-extrabold text-white">Position Size: <span class="text-fingreen">Safe</span></p>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center shadow-inner">
+                                    <svg data-lucide="shield-check" class="w-5 h-5 text-fingreen"></svg>
+                                </div>
+                            </div>
+                            
+                            <div class="w-full h-32 mb-6 flex items-end pt-4 relative">
+                                <div class="absolute inset-x-0 top-1/2 border-t border-white/5 border-dashed"></div>
+                                <div class="absolute left-0 top-1 text-[9px] font-mono tracking-tight text-emerald-400">Target Profit Area (+3:1)</div>
+                                <div class="absolute left-0 bottom-1 text-[9px] font-mono tracking-tight text-red-400/80">Stop Loss Safe Guard (-1)</div>
+                                
+                                <svg class="w-full h-full overflow-visible" viewBox="0 0 300 100" preserveAspectRatio="none">
+                                    <defs>
+                                        <linearGradient id="chart-grad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.25"/>
+                                            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M 0 85 Q 40 75 80 90 T 160 55 T 240 25 T 300 15" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M 0 85 Q 40 75 80 90 T 160 55 T 240 25 T 300 15 L 300 100 L 0 100 Z" fill="url(#chart-grad)"/>
+                                    <circle cx="240" cy="25" r="5" fill="#3b82f6" class="animate-ping"/>
+                                    <circle cx="240" cy="25" r="4" fill="#3b82f6"/>
+                                </svg>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/5 text-center">
+                                <div class="bg-white/5 p-2 rounded-xl border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Risk Ratio</p>
+                                    <p class="text-sm font-bold text-white mt-0.5">1 : 3</p>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded-xl border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Max Downside</p>
+                                    <p class="text-sm font-bold text-finred mt-0.5">-1.5%</p>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded-xl border border-white/5">
+                                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Win Prob</p>
+                                    <p class="text-sm font-bold text-fingreen mt-0.5">68%</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -top-6 -right-6 w-full h-full bg-gradient-to-br from-finblue-100 to-transparent rounded-3xl z-0"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-white border-b border-slate-200">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-slate-100">
+                    <div class="space-y-2">
+                        <p class="text-4xl font-display font-bold text-finblue-600">10k+</p>
+                        <p class="text-sm font-medium text-slate-500 uppercase tracking-wide">Learners Trained</p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-4xl font-display font-bold text-finblue-600">4.8</p>
+                        <p class="text-sm font-medium text-slate-500 uppercase tracking-wide">Average Rating</p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-4xl font-display font-bold text-finblue-600">03+</p>
+                        <p class="text-sm font-medium text-slate-500 uppercase tracking-wide">Markets Covered</p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-4xl font-display font-bold text-finblue-600">100%</p>
+                        <p class="text-sm font-medium text-slate-500 uppercase tracking-wide">Free Webinar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 bg-slate-50 border-b border-slate-200">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-4">What Our Students Say</h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto text-lg">Real feedback from real people building independent trading clarity.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                        <p class="text-slate-600 italic leading-relaxed mb-6">
+                            "I always thought crypto was a scam until they taught me how to read market cycles. The focus on risk management completely changed my perspective."
+                        </p>
+                        <div class="flex items-center gap-4 border-t border-slate-100 pt-4">
+                            <div class="w-12 h-12 rounded-full bg-finblue-100 text-finblue-700 font-bold flex items-center justify-center shrink-0">SK</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Siddharth K.</h4>
+                                <p class="text-xs text-slate-500">IT Professional</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                        <p class="text-slate-600 italic leading-relaxed mb-6">
+                            "As a student, I didn't have much money. They taught me how to paper trade and build discipline first. The best fintech education I've received."
+                        </p>
+                        <div class="flex items-center gap-4 border-t border-slate-100 pt-4">
+                            <div class="w-12 h-12 rounded-full bg-finblue-100 text-finblue-700 font-bold flex items-center justify-center shrink-0">NM</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Neha M.</h4>
+                                <p class="text-xs text-slate-500">University Student</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                        <p class="text-slate-600 italic leading-relaxed mb-6">
+                            "No fake promises, no luxury cars. Just pure chart logic and psychological training. Highly recommend to any retail investor."
+                        </p>
+                        <div class="flex items-center gap-4 border-t border-slate-100 pt-4">
+                            <div class="w-12 h-12 rounded-full bg-finblue-100 text-finblue-700 font-bold flex items-center justify-center shrink-0">RJ</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Rohan J.</h4>
+                                <p class="text-xs text-slate-500">Retail Investor</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 bg-slate-50 relative">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-4">Want to Go Deeper?</h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto text-lg">We also offer premium advanced mentorship programs for serious learners who want guided, step-by-step training.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-shadow flex flex-col h-full">
+                        <div class="mb-6">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-2">90-Day Practical Trading Program</h3>
+                            <p class="text-slate-500 text-sm">Perfect for beginners transitioning to serious trading.</p>
+                        </div>
+                        <ul class="space-y-4 flex-grow mb-8">
+                            <li class="flex items-center gap-3 text-slate-700 text-sm"><svg data-lucide="check" class="w-5 h-5 text-fingreen"></svg> Daily Market Analysis</li>
+                            <li class="flex items-center gap-3 text-slate-700 text-sm"><svg data-lucide="check" class="w-5 h-5 text-fingreen"></svg> Stocks, Forex & Crypto Modules</li>
+                            <li class="flex items-center gap-3 text-slate-700 text-sm"><svg data-lucide="check" class="w-5 h-5 text-fingreen"></svg> Risk Management Mastery</li>
+                            <li class="flex items-center gap-3 text-slate-700 text-sm"><svg data-lucide="check" class="w-5 h-5 text-fingreen"></svg> Trading Psychology Foundation</li>
+                            <li class="flex items-center gap-3 text-slate-700 text-sm"><svg data-lucide="check" class="w-5 h-5 text-fingreen"></svg> Private Community Support</li>
+                        </ul>
+                        <button onclick="openModal()" class="w-full py-3 rounded-lg border-2 border-finblue-600 text-finblue-600 font-bold hover:bg-finblue-50 transition-colors">
+                            Ask About This in Webinar
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-2xl p-8 shadow-2xl flex flex-col h-full relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-finblue-500 blur-[80px]"></div>
+                        <div class="absolute top-0 right-0 bg-finblue-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg uppercase tracking-wide">Most Popular</div>
+                        
+                        <div class="mb-6 relative z-10">
+                            <h3 class="text-2xl font-bold text-white mb-2">6-Month Financial Markets Mastery</h3>
+                            <p class="text-slate-400 text-sm">Comprehensive mentorship for aspiring professionals.</p>
+                        </div>
+                        <ul class="space-y-4 flex-grow mb-8 relative z-10">
+                            <li class="flex items-center gap-3 text-slate-300 text-sm"><svg data-lucide="check" class="w-5 h-5 text-finblue-400"></svg> Advanced Trading Strategies</li>
+                            <li class="flex items-center gap-3 text-slate-300 text-sm"><svg data-lucide="check" class="w-5 h-5 text-finblue-400"></svg> Institutional Price Action</li>
+                            <li class="flex items-center gap-3 text-slate-300 text-sm"><svg data-lucide="check" class="w-5 h-5 text-finblue-400"></svg> Swing & Intraday Trading</li>
+                            <li class="flex items-center gap-3 text-slate-300 text-sm"><svg data-lucide="check" class="w-5 h-5 text-finblue-400"></svg> Live Trading Sessions</li>
+                            <li class="flex items-center gap-3 text-slate-300 text-sm"><svg data-lucide="check" class="w-5 h-5 text-finblue-400"></svg> Weekly 1-on-1 Mentorship</li>
+                            <li class="flex items-center gap-3 text-slate-300 text-sm"><svg data-lucide="check" class="w-5 h-5 text-finblue-400"></svg> Long-term Portfolio Building</li>
+                        </ul>
+                        <button onclick="openModal()" class="w-full py-3 rounded-lg bg-finblue-600 text-white font-bold hover:bg-finblue-500 transition-colors relative z-10">
+                            Secure My Seat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-finblue-950 relative overflow-hidden text-center px-4 border-t border-white/5">
+            <div class="absolute inset-0 bg-hero-pattern opacity-15"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-600/15 rounded-full blur-[140px] pointer-events-none"></div>
+            <div class="absolute -top-12 -left-12 w-80 h-80 bg-finblue-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="absolute inset-0 opacity-5 pointer-events-none select-none overflow-hidden mix-blend-screen hidden md:block">
+                <svg class="w-full h-full min-w-[800px]" viewBox="0 0 1000 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 100 350 L 300 300 L 250 320 L 550 180 L 500 210 L 850 70" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M 100 380 L 300 330 L 250 350 L 550 210 L 500 240 L 850 100" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="6 6"/>
+                    <polygon points="850,55 870,75 840,85" fill="#10b981"/>
+                </svg>
+            </div>
+
+            <div class="hidden xl:flex absolute left-12 top-1/2 -translate-y-1/2 flex-col gap-2 opacity-20 pointer-events-none select-none">
+                <p class="text-[10px] font-mono tracking-widest text-slate-400 text-left mb-1 uppercase">Live Seat Status [94% Only]</p>
+                <div class="grid grid-cols-5 gap-2 bg-white/5 p-4 rounded-2xl border border-white/10">
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-slate-700"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-slate-700"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                    <div class="w-3 h-3 rounded-sm bg-finblue-500"></div>
+                </div>
+            </div>
+
+            <div class="hidden xl:block absolute right-16 top-1/2 -translate-y-1/2 opacity-25 pointer-events-none select-none">
+                <svg class="w-32 h-32 transform -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.03)" stroke-width="6" fill="transparent" />
+                    <circle cx="50" cy="50" r="42" stroke="#3b82f6" stroke-width="6" fill="transparent" stroke-dasharray="263.8" stroke-dashoffset="30" stroke-linecap="round"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center transform rotate-0">
+                    <span class="text-xs font-mono font-bold text-white tracking-tight">8 Seats</span>
+                    <span class="text-[8px] font-mono tracking-wider text-slate-400 uppercase">Remaining</span>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto relative z-10">
+                <h2 class="text-4xl md:text-5xl font-display font-extrabold text-white mb-6">Seats Are Limited.</h2>
+                <p class="text-xl text-blue-200 mb-10 max-w-xl mx-auto">
+                    Join the Free Financial Markets Webinar before registration closes. Take the first step toward financial education today.
+                </p>
+                <div class="flex flex-col items-center gap-4">
+                    <button onclick="openModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-12 py-5 bg-white text-finblue-900 text-lg font-bold rounded-xl shadow-2xl transition-transform hover:scale-105">
+                        <span>Reserve My Seat Now</span>
+                        <svg data-lucide="arrow-right" class="w-5 h-5"></svg>
+                    </button>
+                    <p class="text-sm text-slate-300 font-medium mt-2">Next session starts soon.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 bg-slate-950 text-center text-slate-400">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-center gap-2 mb-6">
+                <div class="w-6 h-6 rounded bg-gradient-to-br from-finblue-500 to-indigo-600 flex items-center justify-center">
+                    <svg data-lucide="trending-up" class="w-3 h-3 text-white"></svg>
+                </div>
+                <span class="font-display font-bold text-white tracking-wide">Star Trader Academy</span>
+            </div>
+            <p class="text-xs max-w-2xl mx-auto leading-relaxed opacity-75">
+                &copy; <script>document.write(new Date().getFullYear())</script> Star Trader Academy. All rights reserved. <br><br>
+                Disclaimer: Trading stocks, forex, and crypto involves significant risk. This webinar is for educational purposes only and is not financial advice.
+            </p>
+        </div>
+    </footer>
+
+    <div id="bottom-sticky-popup" class="fixed bottom-0 inset-x-0 z-40 transform translate-y-full transition-transform duration-500 ease-out p-4 md:p-6">
+        <div class="max-w-2xl mx-auto bg-slate-900/95 border border-white/10 text-white rounded-2xl shadow-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 backdrop-blur-md">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <div>
+                    <h5 class="text-sm font-bold tracking-wide text-white">
+                        🚨 <span class="text-finred font-extrabold uppercase animate-pulse">Limited Seats Available</span>
+                    </h5>
+                    <p class="text-xs text-slate-300 mt-0.5">Don't miss out! Secure your spot for this <span class="text-finblue-400 font-semibold animate-pulse">Free Live Webinar</span>.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                <button onclick="openModal()" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-finblue-600 to-indigo-600 hover:from-finblue-500 hover:to-indigo-500 text-white text-xs font-bold rounded-xl shadow-md transition-all whitespace-nowrap">
+                    Claim Free Ticket
+                </button>
+                <button onclick="closeBottomPopup()" class="p-2 text-slate-400 hover:text-white transition-colors rounded-lg">
+                    <svg data-lucide="x" class="w-4 h-4"></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="enroll-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="absolute inset-0" onclick="closeModal()"></div>
+        
+        <div id="modal-content" class="bg-white border border-slate-200 rounded-3xl w-full max-w-md mx-4 p-8 relative shadow-2xl transform scale-95 transition-transform duration-300">
+            <div class="relative z-10">
+                <button onclick="closeModal()" class="absolute -top-2 -right-2 p-2 text-slate-400 hover:text-slate-700 transition-colors bg-slate-50 rounded-full border border-slate-200">
+                    <svg data-lucide="x" class="w-5 h-5"></svg>
+                </button>
+
+                <div id="modal-form-container">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-display font-bold text-slate-900 mb-2">Join the Free Webinar</h3>
+                        <p class="text-slate-500 text-sm">Enter your details below to save your seat.</p>
+                    </div>
+
+                    <form id="lead-form" action="https://formsubmit.co/johndoe@gmail.com" method="POST" class="space-y-5" onsubmit="handleFormSubmit(event, 'modal')">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_subject" value="New Webinar Registration (Modal)">
+                        
+                        <div>
+                            <label for="fullName" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Your Full Name *</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg data-lucide="user" class="w-5 h-5 text-slate-400"></svg>
+                                </div>
+                                <input type="text" id="fullName" name="name" required placeholder="E.g. Rahul Sharma" 
+                                    class="w-full pl-10 pr-3 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:border-finblue-600 focus:ring-1 focus:ring-finblue-600 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Email Address *</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg data-lucide="mail" class="w-5 h-5 text-slate-400"></svg>
+                                </div>
+                                <input type="email" id="email" name="email" required placeholder="name@example.com" 
+                                    class="w-full pl-10 pr-3 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:border-finblue-600 focus:ring-1 focus:ring-finblue-600 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="phone" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">WhatsApp Number</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg data-lucide="phone" class="w-5 h-5 text-slate-400"></svg>
+                                </div>
+                                <input type="tel" id="phone" name="phone" placeholder="10-digit number" 
+                                    class="w-full pl-10 pr-3 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:border-finblue-600 focus:ring-1 focus:ring-finblue-600 transition-all">
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" id="submit-btn" class="w-full flex items-center justify-center gap-2 py-3.5 bg-finblue-600 hover:bg-finblue-700 text-white font-bold rounded-xl transition-all shadow-md">
+                                <span>Get free access</span>
+                            </button>
+                            <p class="text-center text-xs text-slate-500 mt-4 flex items-center justify-center gap-1.5">
+                                <svg data-lucide="lock" class="w-3 h-3"></svg> Your information is 100% secure.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="success-message" class="hidden flex-col items-center justify-center text-center py-6 min-h-[250px]">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                        <svg data-lucide="check" class="w-8 h-8 text-fingreen"></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Thanks, we'll be in touch soon</h3>
+                    <p class="text-sm text-slate-600">We have saved your seat. Check your email for details.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Slide up bottom popup after 4 seconds
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const bottomPopup = document.getElementById('bottom-sticky-popup');
+                if (bottomPopup) {
+                    bottomPopup.classList.remove('translate-y-full');
+                    bottomPopup.classList.add('translate-y-0');
+                }
+            }, 4000);
+        });
+
+        function closeBottomPopup() {
+            const bottomPopup = document.getElementById('bottom-sticky-popup');
+            if (bottomPopup) {
+                bottomPopup.classList.remove('translate-y-0');
+                bottomPopup.classList.add('translate-y-full');
+            }
+        }
+
+        // Mindset Quiz Logic
+        function handleQuiz(isCorrect) {
+            const questionContainer = document.getElementById('quiz-question-container');
+            const resultContainer = document.getElementById('quiz-result-container');
+            const iconContainer = document.getElementById('quiz-icon-container');
+            const resultTitle = document.getElementById('quiz-result-title');
+            const resultText = document.getElementById('quiz-result-text');
+            
+            questionContainer.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+            
+            if (isCorrect) {
+                iconContainer.className = "w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-6 bg-green-500/20 text-green-400";
+                iconContainer.innerHTML = '<svg data-lucide="check-circle" class="w-8 h-8"></svg>';
+                resultTitle.innerText = "Excellent Mindset!";
+                resultText.innerText = "You understand that long-term success in the financial markets starts with capital preservation and managing risk, not chasing overnight riches.";
+            } else {
+                iconContainer.className = "w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-6 bg-red-500/20 text-red-400";
+                iconContainer.innerHTML = '<svg data-lucide="alert-circle" class="w-8 h-8"></svg>';
+                resultTitle.innerText = "High-Risk Mindset Detected";
+                resultText.innerText = "Chasing fast profits or blindly following third-party tips is exactly how 90% of beginners lose all their capital within their first 90 days.";
+            }
+            lucide.createIcons();
+        }
+
+        // Modal Presentation Logic
+        const modal = document.getElementById('enroll-modal');
+        const modalContent = document.getElementById('modal-content');
+
+        function openModal() {
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+            document.body.style.overflow = 'hidden';
+            closeBottomPopup();
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            document.body.style.overflow = '';
+            
+            setTimeout(() => {
+                document.getElementById('lead-form').reset();
+                document.getElementById('modal-form-container').classList.remove('hidden');
+                document.getElementById('success-message').classList.add('hidden');
+                document.getElementById('success-message').classList.remove('flex');
+                
+                const btn = document.getElementById('submit-btn');
+                btn.innerHTML = `<span>Get free access</span>`;
+                btn.classList.remove('opacity-80', 'cursor-not-allowed');
+            }, 300);
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape" && !modal.classList.contains('pointer-events-none')) {
+                closeModal();
+            }
+        });
+
+        // Form Submission Intercept
+        function handleFormSubmit(e, type) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const btn = document.getElementById(type === 'inline' ? 'inline-submit-btn' : 'submit-btn');
+            const formContainer = document.getElementById(type === 'inline' ? 'inline-form-container' : 'modal-form-container');
+            const successMsg = document.getElementById(type === 'inline' ? 'inline-success-message' : 'success-message');
+            
+            btn.innerHTML = `<svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Please wait...`;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            
+            const formData = new FormData(form);
+            
+            fetch(form.action, {
+                method: "POST",
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if(response.ok) {
+                    formContainer.classList.add('hidden');
+                    successMsg.classList.remove('hidden');
+                    successMsg.classList.add('flex');
+                } else {
+                    alert("Oops! There was a problem submitting your form");
+                    btn.innerHTML = type === 'inline' ? `<span>Get Free Access</span>` : `<span>Get free access</span>`;
+                    btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                }
+            })
+            .catch(error => {
+                alert("Oops! There was a network error");
+                btn.innerHTML = type === 'inline' ? `<span>Get Free Access</span>` : `<span>Get free access</span>`;
+                btn.classList.remove('opacity-80', 'cursor-not-allowed');
+            });
+        }
+    </script>
+</body>
+</html>
