@@ -216,7 +216,7 @@
                         </form>
                     </div>
 
-                    <div id="inline-success-message" class="hidden flex-col items-center justify-center text-center py-12 glass-dark rounded-3xl p-8 border border-white/10 min-h-[380px]">
+                    <div id="inline-success-message" aria-live="polite" class="hidden flex-col items-center justify-center text-center py-12 glass-dark rounded-3xl p-8 border border-white/10 min-h-[380px]">
                         <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mb-4">
                             <svg data-lucide="check" class="w-8 h-8 text-fingreen"></svg>
                         </div>
@@ -807,7 +807,7 @@
                 <button onclick="openModal()" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-finblue-600 to-indigo-600 hover:from-finblue-500 hover:to-indigo-500 text-white text-xs font-bold rounded-xl shadow-md transition-all whitespace-nowrap">
                     Claim Free Ticket
                 </button>
-                <button onclick="closeBottomPopup()" class="p-2 text-slate-400 hover:text-white transition-colors rounded-lg">
+                <button onclick="closeBottomPopup()" aria-label="Close popup" class="p-2 text-slate-400 hover:text-white transition-colors rounded-lg">
                     <svg data-lucide="x" class="w-4 h-4"></svg>
                 </button>
             </div>
@@ -819,7 +819,7 @@
         
         <div id="modal-content" class="bg-white border border-slate-200 rounded-3xl w-full max-w-md mx-4 p-8 relative shadow-2xl transform scale-95 transition-transform duration-300">
             <div class="relative z-10">
-                <button onclick="closeModal()" class="absolute -top-2 -right-2 p-2 text-slate-400 hover:text-slate-700 transition-colors bg-slate-50 rounded-full border border-slate-200">
+                <button onclick="closeModal()" aria-label="Close modal" class="absolute -top-2 -right-2 p-2 text-slate-400 hover:text-slate-700 transition-colors bg-slate-50 rounded-full border border-slate-200">
                     <svg data-lucide="x" class="w-5 h-5"></svg>
                 </button>
 
@@ -877,7 +877,7 @@
                     </form>
                 </div>
 
-                <div id="success-message" class="hidden flex-col items-center justify-center text-center py-6 min-h-[250px]">
+                <div id="success-message" aria-live="polite" class="hidden flex-col items-center justify-center text-center py-6 min-h-[250px]">
                     <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
                         <svg data-lucide="check" class="w-8 h-8 text-fingreen"></svg>
                     </div>
@@ -962,6 +962,7 @@
                 const btn = document.getElementById('submit-btn');
                 btn.innerHTML = `<span>Get free access</span>`;
                 btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                btn.disabled = false;
             }, 300);
         }
 
@@ -980,6 +981,8 @@
             const formContainer = document.getElementById(type === 'inline' ? 'inline-form-container' : 'modal-form-container');
             const successMsg = document.getElementById(type === 'inline' ? 'inline-success-message' : 'success-message');
             
+            // Prevent double submission
+            btn.disabled = true;
             btn.innerHTML = `<svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Please wait...`;
             btn.classList.add('opacity-80', 'cursor-not-allowed');
             
@@ -997,17 +1000,22 @@
                     formContainer.classList.add('hidden');
                     successMsg.classList.remove('hidden');
                     successMsg.classList.add('flex');
+                    form.reset(); // Clear the form fields upon success
                 } else {
                     alert("Oops! There was a problem submitting your form");
-                    btn.innerHTML = type === 'inline' ? `<span>Get Free Access</span>` : `<span>Get free access</span>`;
-                    btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                    resetButtonState();
                 }
             })
             .catch(error => {
                 alert("Oops! There was a network error");
+                resetButtonState();
+            });
+
+            function resetButtonState() {
                 btn.innerHTML = type === 'inline' ? `<span>Get Free Access</span>` : `<span>Get free access</span>`;
                 btn.classList.remove('opacity-80', 'cursor-not-allowed');
-            });
+                btn.disabled = false;
+            }
         }
     </script>
 </body>
